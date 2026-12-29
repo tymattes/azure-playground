@@ -14,8 +14,11 @@ variable "location" {
 
 # Pinned in each federated credential's subject alongside `environment:<env>`; the GitHub
 # environment's protection rules (branch policy, prod approval) are what gate access.
-variable "github_repository" {
-  description = "GitHub repo (owner/name) whose environments may federate into each env's identity."
+# Repos created after 2026-07-15 get immutable subjects: names plus numeric owner/repo IDs, so
+# someone who re-registers a deleted name can't inherit this trust. The match is exact. Look it up:
+#   gh api repos/<owner>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+variable "github_subject_prefix" {
+  description = "Repo part of the GitHub OIDC subject whose environments may federate into each env's identity."
   type        = string
-  default     = "tymattes/azure-playground"
+  default     = "repo:tymattes@8504692/azure-playground@1428880695"
 }

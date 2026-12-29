@@ -30,5 +30,5 @@ resource "azuread_application_federated_identity_credential" "github" {
   display_name   = "github-${each.key}"
   issuer         = "https://token.actions.githubusercontent.com"
   audiences      = ["api://AzureADTokenExchange"]
-  subject        = "repo:${var.github_repository}:environment:${each.key}"
+  subject        = "${var.github_subject_prefix}:environment:${each.key}"
 }

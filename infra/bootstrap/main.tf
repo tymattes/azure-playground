@@ -63,3 +63,13 @@ resource "azurerm_management_lock" "tfstate" {
   lock_level = "CanNotDelete"
   notes      = "Protects the tfstate storage account from accidental deletion."
 }
+
+# Namespaces the targets need. Registration is per subscription, which the deploy
+# identities (Contributor on one RG) can't do, so bootstrap does it for them.
+resource "azurerm_resource_provider_registration" "target" {
+  for_each = toset([
+    "Microsoft.Web", # v1: App Service
+  ])
+
+  name = each.key
+}

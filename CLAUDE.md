@@ -57,3 +57,6 @@ Read-only plan identity (PR plans + approve the exact saved prod plan) · App Se
 - [x] Local FastAPI app with `GET /health` → `{"status": "ok"}`, one pytest test (FastAPI `TestClient`), runs with `uvicorn`
 - [x] `infra/bootstrap` — state storage only first; init/plan/apply by hand, inspect in the portal
 - [x] `infra/bootstrap` identities — per-env Entra app registration, federated credential, role assignments; delete locks on state accounts
+- [ ] v1 infra: bootstrap registers `Microsoft.Web`, outputs deploy IDs, trusts GitHub's immutable OIDC subject; `infra/appservice` (plan + web app)
+  - [x] Code written and validated offline
+  - [ ] Applied to dev
